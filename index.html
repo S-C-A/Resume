@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salih Cihan Altınsoy — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0b0d12;
+  --surface:   #11141c;
+  --surface2:  #181c27;
+  --border:    #222736;
+  --accent:    #4f8ef7;
+  --accent2:   #7eb8f7;
+  --gold:      #d4a843;
+  --text:      #e8eaf0;
+  --muted:     #7a8099;
+  --tag-bg:    #1a2035;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER / NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(11,13,18,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-right { display: flex; align-items: center; gap: 28px; }
+
+.lang-toggle {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 6px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: all .2s;
+  letter-spacing: 0.06em;
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0; animation: fadeUp .6s .1s forwards;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 1.08;
+  color: var(--text);
+  margin-bottom: 8px;
+  opacity: 0; animation: fadeUp .7s .2s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent2);
+}
+
+.hero-title {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(0.82rem, 1.4vw, 1rem);
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp .7s .3s forwards;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin-bottom: 40px;
+  opacity: 0; animation: fadeUp .7s .4s forwards;
+}
+
+.hero-contacts {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  opacity: 0; animation: fadeUp .7s .5s forwards;
+}
+
+.contact-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all .25s;
+  background: var(--surface);
+}
+
+.contact-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(79,142,247,0.07);
+}
+
+.contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── decorative line ── */
+.hero-line {
+  position: absolute; right: 48px; top: 120px; bottom: 80px; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 20%, var(--border) 80%, transparent);
+}
+
+.hero-line::after {
+  content: attr(data-loc);
+  position: absolute; bottom: -28px; right: 0;
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  color: var(--muted); letter-spacing: 0.1em;
+  transform: rotate(90deg) translateX(50%);
+  transform-origin: right center;
+  white-space: nowrap;
+}
+
+/* ── MAIN CONTENT ── */
+main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+/* ── SECTION ── */
+section { margin-bottom: 80px; }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ── EDUCATION & EXPERIENCE cards ── */
+.cards { display: flex; flex-direction: column; gap: 2px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  transition: border-color .25s, background .25s;
+  position: relative; overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform .3s;
+  transform-origin: bottom;
+}
+
+.card:hover { border-color: rgba(79,142,247,0.35); background: var(--surface2); }
+.card:hover::before { transform: scaleY(1); }
+
+.card-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; margin-bottom: 6px;
+}
+
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.card-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 4px;
+  letter-spacing: 0.06em;
+}
+
+.card-sub {
+  font-size: 0.88rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.card-location {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.card ul {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.card ul li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+
+.card ul li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--accent); font-size: 0.8rem;
+}
+
+/* ── CERTIFICATIONS ── */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  transition: all .25s;
+}
+
+.cert-card:hover {
+  border-color: rgba(79,142,247,0.4);
+  transform: translateY(-2px);
+}
+
+.cert-icon {
+  font-size: 1.4rem; margin-bottom: 10px;
+}
+
+.cert-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem; color: var(--text);
+  margin-bottom: 4px;
+}
+
+.cert-issuer {
+  font-size: 0.8rem; color: var(--gold); font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.cert-desc {
+  font-size: 0.82rem; color: var(--muted); line-height: 1.55;
+}
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.skill-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  transition: all .2s;
+}
+
+.tag:hover { border-color: var(--accent); color: var(--accent2); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  max-width: 1100px; margin: 0 auto;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { padding: 14px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-line { display: none; }
+  main { padding: 0 20px 60px; }
+  footer { padding: 24px 20px; }
+  .card-header { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">S·C·A</span>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow" data-en="Computer Engineer · Erasmus+ Alumni" data-tr="Bilgisayar Mühendisi · Erasmus+ Mezunu">Computer Engineer · Erasmus+ Alumni</p>
+  <h1>Salih Cihan<br><em>Altınsoy</em></h1>
+  <p class="hero-title" data-en="Computer Engineer — GPA 3.31 / 4.00" data-tr="Bilgisayar Mühendisliği Lisans — GNO 3.31 / 4.00">Computer Engineer — GPA 3.31 / 4.00</p>
+  <p class="hero-desc" data-en="Prompt engineer, community builder, and software developer with hands-on experience across AI, networking, and full-stack web development." data-tr="Yapay zeka, ağ teknolojileri ve full-stack web geliştirme alanlarında deneyimli prompt mühendisi ve topluluk lideri.">Prompt engineer, community builder, and software developer with hands-on experience across AI, networking, and full-stack web development.</p>
+  <div class="hero-contacts">
+    <a class="contact-chip" href="tel:+905467142105">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.41 2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16l.92.92z"/></svg>
+      +90 546 714 2105
+    </a>
+    <a class="contact-chip" href="mailto:s.cihan.altinsoy@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      s.cihan.altinsoy@gmail.com
+    </a>
+    <a class="contact-chip" href="https://github.com/S-C-A" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      github.com/S-C-A
+    </a>
+    <span class="contact-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      İstanbul, Türkiye
+    </span>
+  </div>
+  <div class="hero-line" data-loc="Istanbul · Turkey"></div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- EDUCATION -->
+  <section class="reveal">
+    <div class="section-label" data-en="Education" data-tr="Eğitim">Education</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" data-en="Karabuk University" data-tr="Karabük Üniversitesi">Karabuk University</div>
+          <div class="card-date" data-en="Sep 2022 – Present" data-tr="Eyl 2022 – Devam Ediyor">Sep 2022 – Present</div>
+        </div>
+        <div class="card-sub" data-en="Computer Engineer — GPA 3.31 / 4.00" data-tr="Bilgisayar Mühendisliği Lisans — GNO 3.31 / 4.00">Computer Engineer — GPA 3.31 / 4.00</div>
+        <div class="card-location">Karabük, Türkiye</div>
+        <ul>
+          <li data-en="Placed in the top 10% of a 120-student cohort in previous academic years." data-tr="Geçtiğimiz akademik yıllarda 120 kişilik kontenjan içinde %10'luk dilimde yer aldı.">Placed in the top 10% of a 120-student cohort in previous academic years.</li>
+          <li data-en="Successfully completed English Preparation year with a certified B2 level." data-tr="İngilizce hazırlık yılını B2 seviyesi sertifikası ile başarıyla tamamladı.">Successfully completed English Preparation year with a certified B2 level.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" data-en="Lublin University of Technology" data-tr="Lublin Teknoloji Üniversitesi">Lublin University of Technology</div>
+          <div class="card-date" data-en="Oct 2024 – Jun 2025" data-tr="Eki 2024 – Haz 2025">Oct 2024 – Jun 2025</div>
+        </div>
+        <div class="card-sub" data-en="Erasmus+ — Electrical Engineering & Computer Science" data-tr="Erasmus+ — Elektrik ve Bilgisayar Bilimleri">Erasmus+ — Electrical Engineering & Computer Science</div>
+        <div class="card-location">Lublin, Poland</div>
+        <ul>
+          <li data-en="Immersed in an international academic environment, enhancing cross-cultural communication and linguistic adaptability." data-tr="Uluslararası akademik ortamda yer alarak kültürlerarası iletişim ve yabancı dil yetkinliklerini geliştirdi.">Immersed in an international academic environment, enhancing cross-cultural communication and linguistic adaptability.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="reveal">
+    <div class="section-label" data-en="Experience" data-tr="Deneyim">Experience</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Outlier AI</div>
+          <div class="card-date" data-en="Nov 2024 – Jan 2025" data-tr="Kas 2024 – Oca 2025">Nov 2024 – Jan 2025</div>
+        </div>
+        <div class="card-sub" data-en="Prompt Engineer · Remote" data-tr="Prompt Mühendisi · Uzaktan">Prompt Engineer · Remote</div>
+        <ul>
+          <li data-en="Developed and optimized prompts for various AI models to enhance mathematical reasoning." data-tr="Matematiksel muhakemeyi geliştirmek amacıyla çeşitli yapay zeka modelleri için istemler geliştirdi ve optimize etti.">Developed and optimized prompts for various AI models to enhance mathematical reasoning.</li>
+          <li data-en="Evaluated model outputs and refined NLP capabilities through iterative testing." data-tr="Model çıktılarını değerlendirdi ve yinelemeli testler yoluyla NLP yeteneklerini iyileştirdi.">Evaluated model outputs and refined NLP capabilities through iterative testing.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Google Developer Student Club (GDSC)</div>
+          <div class="card-date" data-en="Sep 2023 – Jun 2024" data-tr="Eyl 2023 – Haz 2024">Sep 2023 – Jun 2024</div>
+        </div>
+        <div class="card-sub" data-en="Social Media Coordinator · Karabük" data-tr="Sosyal Medya Koordinatörü · Karabük">Social Media Coordinator · Karabük</div>
+        <ul>
+          <li data-en="Core team member responsible for digital strategy and event visibility." data-tr="Dijital strateji ve etkinlik görünürlüğünden sorumlu çekirdek ekip üyesi olarak görev aldı.">Core team member responsible for digital strategy and event visibility.</li>
+          <li data-en="Managed promotional campaigns to increase engagement within the student developer community." data-tr="Öğrenci geliştirici topluluğu arasındaki etkileşimi artırmak için tanıtım kampanyaları yönetti.">Managed promotional campaigns to increase engagement within the student developer community.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Technical Experience Club</div>
+          <div class="card-date" data-en="Sep 2025 – Jan 2026" data-tr="Eyl 2025 – Oca 2026">Sep 2025 – Jan 2026</div>
+        </div>
+        <div class="card-sub" data-en="Content & Promotion Coordinator · Karabük" data-tr="İçerik ve Tanıtım Koordinatörü · Karabük">Content & Promotion Coordinator · Karabük</div>
+        <ul>
+          <li data-en="Contributed to the club's digital presence and technical content strategy to increase university community engagement." data-tr="Üniversite topluluğu içindeki etkileşimi artırmak için kulübün dijital varlığına ve teknik içerik stratejisine katkıda bulundu.">Contributed to the club's digital presence and technical content strategy to increase university community engagement.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="reveal">
+    <div class="section-label" data-en="Certifications" data-tr="Sertifikalar">Certifications</div>
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-name" data-en="CCNA: Introduction to Networks" data-tr="CCNA: Ağlara Giriş">CCNA: Introduction to Networks</div>
+        <div class="cert-issuer">Cisco Networking Academy · Jun 2025</div>
+        <div class="cert-desc" data-en="Network architecture, switching, routing, and wireless. Configured IPv4/IPv6 networks using Cisco technologies." data-tr="Ağ mimarisi, anahtarlama, yönlendirme ve kablosuz uygulamalar. Cisco teknolojileriyle IPv4/IPv6 ağları yapılandırdı.">Network architecture, switching, routing, and wireless. Configured IPv4/IPv6 networks using Cisco technologies.</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div class="cert-name" data-en="Generative AI Learning Path" data-tr="Üretken Yapay Zeka Öğrenme Yolu">Generative AI Learning Path</div>
+        <div class="cert-issuer">Google for Developers · May 2023</div>
+        <div class="cert-desc" data-en="LLMs and Generative AI principles. Insights into ethical deployment of AI-driven solutions." data-tr="Büyük Dil Modelleri ve Üretken Yapay Zeka ilkeleri. Yapay zeka odaklı çözümlerin etik kullanımı.">LLMs and Generative AI principles. Insights into ethical deployment of AI-driven solutions.</div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🔧</div>
+        <div class="cert-name" data-en="Git & GitHub: Version Control" data-tr="Git & GitHub: Versiyon Kontrolü">Git & GitHub: Version Control</div>
+        <div class="cert-issuer">BTK Akademi · 2023</div>
+        <div class="cert-desc" data-en="Branching, merging, collaborative repository management and best practices for clean commit histories." data-tr="Dallanma, birleştirme, işbirlikçi depo yönetimi ve temiz commit geçmişi için en iyi uygulamalar.">Branching, merging, collaborative repository management and best practices for clean commit histories.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="reveal">
+    <div class="section-label" data-en="Skills" data-tr="Yetkinlikler">Skills</div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-label" data-en="Languages" data-tr="Diller">Languages</div>
+        <div class="tags">
+          <span class="tag" data-en="English (C1-C2)" data-tr="İngilizce (C1-C2)">English (C1-C2)</span>
+          <span class="tag" data-en="German (A1-A2)" data-tr="Almanca (A1-A2)">German (A1-A2)</span>
+          <span class="tag" data-en="Turkish (Native)" data-tr="Türkçe (Anadil)">Turkish (Native)</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label" data-en="Programming" data-tr="Programlama">Programming</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">Java</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Arduino</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label" data-en="Tools & Platforms" data-tr="Araçlar ve Platformlar">Tools & Platforms</div>
+        <div class="tags">
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">IntelliJ IDEA</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag">CapCut</span>
+          <span class="tag">LibreOffice</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label" data-en="Focus Areas" data-tr="Odak Alanları">Focus Areas</div>
+        <div class="tags">
+          <span class="tag" data-en="Machine Learning" data-tr="Makine Öğrenmesi">Machine Learning</span>
+          <span class="tag" data-en="Prompt Engineering" data-tr="Prompt Mühendisliği">Prompt Engineering</span>
+          <span class="tag" data-en="Networking" data-tr="Ağ Teknolojileri">Networking</span>
+          <span class="tag" data-en="Game Design" data-tr="Oyun Tasarımı">Game Design</span>
+          <span class="tag" data-en="Web Development" data-tr="Web Geliştirme">Web Development</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span data-en="Salih Cihan Altınsoy · Computer Engineer · Karabük University" data-tr="Salih Cihan Altınsoy · Bilgisayar Mühendisliği · Karabük Üniversitesi">Salih Cihan Altınsoy · Computer Engineer · Karabük University</span>
+</footer>
+
+<script>
+// ── LANGUAGE TOGGLE ──────────────────────────────────────────────────────────
+function setLang(lang) {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.dataset[lang] || el.dataset.en;
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+  document.documentElement.lang = lang === 'en' ? 'en' : 'tr';
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
